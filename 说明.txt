@@ -1,0 +1,21 @@
+DNG 转手机观感 JPG 工具（本地运行，无需联网）
+
+原理：
+华为等手机的 DNG 内嵌了一张手机按自身风格渲染好的全分辨率 JPEG 预览，
+并带有 DCI-P3 的 ICC 色彩配置；Photoshop/Camera Raw 打开 DNG 时会自己
+重新渲染 raw，所以颜色和手机相册不一致。本工具直接无损取出这张预览。
+
+用法：
+1. 拖入DNG转换.bat —— 把 DNG 文件（可多选）或文件夹拖到它上面，
+   转换结果会生成在源文件旁边：
+    某某_手机原色_P3.jpg   手机原生观感（P3，PS 里继续修图用这个）
+    某某_手机原色_sRGB.jpg  兼容版（微信/普通看图软件用）
+2. 命令行：
+   python dng2phone.py "照片.dng"
+   python dng2phone.py "某个文件夹" -o "输出目录"
+   python dng2phone.py "a.dng" --no-srgb   （只出 P3 版）
+
+环境：Windows + Python 3 + Pillow（pip install pillow）。
+说明：JPG 的尺寸等于 DNG 里最大那张内嵌预览的尺寸；华为这类 DNG 的预览
+通常与 raw 同分辨率，所以不丢尺寸。如果某台相机的 DNG 只内嵌小预览，
+取出的 JPG 也会是那个小尺寸。

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.dng
+*.DNG
+*.raw
+*_手机原色_P3.jpg
+*_手机原色_sRGB.jpg
+.venv/
+venv/
+.idea/
+.vscode/
